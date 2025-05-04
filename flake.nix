@@ -5,11 +5,23 @@
     nixpkgs = {
       url = "github:nixos/nixpkgs?ref=nixos-unstable";
     };
+
+    nvf = {
+      url = "github:notashelf/nvf";
+
+      inputs = {
+        nixpkgs = {
+          follows = "nixpkgs";
+        };
+      };
+    };
   };
 
   outputs = {
     self,
-    nixpkgs
+    nixpkgs,
+    nvf,
+    ...
   }:
 
   let
@@ -17,7 +29,7 @@
 
     pkgsFor = system:
       let pkgs = import nixpkgs { inherit system; };
-        in (import ./pkgs) { inherit pkgs; };
+        in (import ./pkgs) { inherit pkgs nvf; };
 
   in
 
