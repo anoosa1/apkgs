@@ -1,13 +1,13 @@
-{
-  pkgs,
-  ...
-}:
-{
+{pkgs, ...}: {
   config = {
     vim = {
       languages = {
         nix = {
           enable = true;
+
+          extraDiagnostics = {
+            enable = true;
+          };
 
           format = {
             enable = true;
@@ -15,6 +15,8 @@
 
           lsp = {
             enable = true;
+            package = pkgs.nixd;
+            server = "nixd";
           };
 
           treesitter = {
@@ -32,4 +34,3 @@
     };
   };
 }
-

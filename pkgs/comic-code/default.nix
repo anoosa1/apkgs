@@ -25,6 +25,6 @@ stdenvNoCC.mkDerivation {
     homepage = "https://tosche.net/fonts/comic-code";
     license = lib.licenses.unfree;
     platforms = lib.platforms.all;
-    maintainers = [ anoosa ];
+    maintainers = with maintainers; [ anoosa ];
   };
 }
