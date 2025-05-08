@@ -28,7 +28,7 @@
     forAllSystems = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed;
 
     pkgsFor = system:
-      let pkgs = import nixpkgs { inherit system; };
+      let pkgs = nixpkgs.legacyPackages.${system};
         in (import ./pkgs) { inherit pkgs nvf; };
 
   in
