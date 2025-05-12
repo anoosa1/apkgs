@@ -31,6 +31,10 @@
         style = "dark";
         transparent = true;
       };
+
+      options = {
+        shiftwidth = 2;
+      };
     };
   };
 }
