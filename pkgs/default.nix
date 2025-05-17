@@ -6,5 +6,5 @@
 }:
 {
   comic-code = pkgs.callPackage ./comic-code {};
-  anoosavim = pkgs.callPackage ./neovim { inherit nvf; };
+  neovim = pkgs.callPackage ./neovim { inherit nvf; };
 }

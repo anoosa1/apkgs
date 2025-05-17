@@ -8,17 +8,10 @@
 
     nvf = {
       url = "github:notashelf/nvf";
-
-      inputs = {
-        nixpkgs = {
-          follows = "nixpkgs";
-        };
-      };
     };
   };
 
   outputs = {
-    self,
     nixpkgs,
     nvf,
     ...
@@ -37,9 +30,8 @@
     packages = forAllSystems pkgsFor;
 
     overlays.default = (final: prev:
-      self.packages.${prev.system}
+      (import ./pkgs) { pkgs = prev; inherit nvf; }
     );
-
 
     # nixosModules = { ... };
 
