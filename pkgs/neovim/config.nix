@@ -1,6 +1,14 @@
-{pkgs, ...}: {
+{
+  pkgs,
+  ...
+}:
+{
   config = {
     vim = {
+      telescope = {
+        enable = true;
+      };
+
       languages = {
         nix = {
           enable = true;
