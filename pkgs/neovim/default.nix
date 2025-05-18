@@ -1,4 +1,4 @@
-# pkgs/anoosavim/default.nix
+# pkgs/neovim/default.nix
 {
   pkgs,
   nvf,
