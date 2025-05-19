@@ -7,6 +7,10 @@ let
   
     se = pkgs.callPackage ./se.nix {};
     qndl = pkgs.callPackage ./qndl.nix {};
+    linkhandler = pkgs.callPackage ./linkhandler.nix {
+      inherit pkgs;
+      qndl = scripts.qndl;
+    };
     dmenuhandler = pkgs.callPackage ./dmenuhandler.nix {
       inherit pkgs;
       qndl = scripts.qndl;
