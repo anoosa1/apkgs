@@ -2,6 +2,15 @@
 {
   pkgs
 }:
-{
-  se = pkgs.callPackage ./se.nix {};
-}
+let
+  scripts = rec {
+  
+    se = pkgs.callPackage ./se.nix {};
+    qndl = pkgs.callPackage ./qndl.nix {};
+    dmenuhandler = pkgs.callPackage ./dmenuhandler.nix {
+      inherit pkgs;
+      qndl = scripts.qndl;
+    };
+  };
+in
+scripts
