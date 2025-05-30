@@ -11,6 +11,8 @@ let
       inherit pkgs;
       qndl = scripts.qndl;
     };
+    dmenuunicode = pkgs.callPackage ./dmenuunicode.nix {};
+    dmenuscreenshot = pkgs.callPackage ./dmenuscreenshot.nix {};
     dmenuhandler = pkgs.callPackage ./dmenuhandler.nix {
       inherit pkgs;
       qndl = scripts.qndl;
