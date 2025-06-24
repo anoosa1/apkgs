@@ -9,12 +9,12 @@ stdenvNoCC.mkDerivation {
   pname = "dmenuunicode";
   version = "1.0";
 
-  buildInputs = with pkgs; [
-    dash
-    toybox
-    dmenu
-    libnotify
-    wl-clipboard
+  nativeBuildInputs = [
+    pkgs.makeWrapper
+  ];
+
+  buildInputs = [
+    pkgs.dash
   ];
 
   dontUnpack = true;
@@ -32,8 +32,15 @@ stdenvNoCC.mkDerivation {
   };
 
   installPhase = ''
-    install -D $src $out/bin/dmenuunicode.sh
-    sed -i "1s|.*|#!${pkgs.dash}/bin/dash|" $out/bin/dmenuunicode.sh
+    local name="dmenuunicode.sh"
+
+    install -D $src $out/bin/$name
+
+    substituteInPlace $out/bin/$name \
+      --replace-warn "/bin/sh" "${pkgs.dash}/bin/dash"
+
+    wrapProgram $out/bin/$name \
+      --prefix PATH : "${lib.makeBinPath [ pkgs.wl-clipboard pkgs.dmenu pkgs.libnotify ]}"
   '';
 
   meta = with lib; {

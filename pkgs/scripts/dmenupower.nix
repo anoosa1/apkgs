@@ -9,12 +9,12 @@ stdenvNoCC.mkDerivation {
   pname = "dmenupower";
   version = "1.0";
 
-  buildInputs = with pkgs; [
-    dash
-    rmpc
-    wireplumber
-    waylock
-    river
+  nativeBuildInputs = [
+    pkgs.makeWrapper
+  ];
+
+  buildInputs = [
+    pkgs.dash
   ];
 
   dontUnpack = true;
@@ -44,8 +44,15 @@ stdenvNoCC.mkDerivation {
   };
 
   installPhase = ''
-    install -D $src $out/bin/dmenupower.sh
-    sed -i "1s|.*|#!${pkgs.dash}/bin/dash|" $out/bin/dmenupower.sh
+    local name="dmenupower.sh"
+
+    install -D $src $out/bin/$name
+
+    substituteInPlace $out/bin/$name \
+      --replace-warn "/bin/sh" "${pkgs.dash}/bin/dash"
+
+    wrapProgram $out/bin/$name \
+      --prefix PATH : "${lib.makeBinPath [ pkgs.rmpc pkgs.wireplumber pkgs.waylock pkgs.river ]}"
   '';
 
   meta = with lib; {

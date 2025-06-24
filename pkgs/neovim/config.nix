@@ -9,6 +9,16 @@
         enable = true;
       };
 
+      notes = {
+        neorg = {
+          enable = true;
+
+          treesitter = {
+            enable = true;
+          };
+        };
+      };
+
       languages = {
         nix = {
           enable = true;
