@@ -5,18 +5,15 @@
 {
   config = {
     vim = {
-      telescope = {
-        enable = true;
+      extraPlugins = {
+        vimwiki = {
+          package = pkgs.vimPlugins.vimwiki;
+          setup = "vim.g.vimwiki_list = {{path = '~/docs/notes', syntax = 'markdown', ext = 'md'}}";
+        };
       };
 
-      notes = {
-        neorg = {
-          enable = true;
-
-          treesitter = {
-            enable = true;
-          };
-        };
+      telescope = {
+        enable = true;
       };
 
       languages = {
