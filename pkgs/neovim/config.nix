@@ -5,18 +5,36 @@
 {
   config = {
     vim = {
-      extraPlugins = {
-        vimwiki = {
-          package = pkgs.vimPlugins.vimwiki;
-          setup = "vim.g.vimwiki_list = {{path = '~/docs/notes', syntax = 'markdown', ext = 'md'}}";
-        };
-      };
+      #extraPlugins = {
+      #  vimwiki = {
+      #    package = pkgs.vimPlugins.vimwiki;
+      #    setup = "vim.g.vimwiki_list = {{path = '~/docs/notes', syntax = 'markdown', ext = 'md'}}";
+      #  };
+      #};
 
       telescope = {
         enable = true;
       };
 
       languages = {
+        markdown = {
+          enable = true;
+
+          extensions = {
+            render-markdown-nvim = {
+              enable = true;
+            };
+          };
+
+          format = {
+            enable = true;
+          };
+
+          treesitter = {
+            enable = true;
+          };
+        };
+
         nix = {
           enable = true;
 
