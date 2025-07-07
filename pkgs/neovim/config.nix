@@ -68,6 +68,25 @@
       options = {
         shiftwidth = 2;
       };
+
+      utility = {
+        images = {
+          image-nvim = {
+            enable = true;
+
+            setupOpts = {
+              backend = "kitty";
+
+              integrations = {
+                markdown = {
+                  enable = true;
+                  downloadRemoteImages = true;
+                };
+              };
+            };
+          };
+        };
+      };
     };
   };
 }
