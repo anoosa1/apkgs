@@ -6,7 +6,7 @@
 
 stdenvNoCC.mkDerivation {
   pname = "font-awesome-pro";
-  version = "5.0";
+  version = "6.0";
 
   src = ./.;
 
