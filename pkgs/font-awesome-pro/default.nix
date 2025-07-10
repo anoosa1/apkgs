@@ -17,6 +17,7 @@ stdenvNoCC.mkDerivation {
   installPhase = ''
     runHook preInstall
     install -Dm444 --target $out/share/fonts/opentype $src/*.otf
+    install -Dm444 --target $out/share/fonts/truetype $src/*.ttf
     runHook postInstall
   '';
 

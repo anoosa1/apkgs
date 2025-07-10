@@ -81,6 +81,7 @@
                 markdown = {
                   enable = true;
                   downloadRemoteImages = true;
+                  onlyRenderAtCursor = true;
                 };
               };
             };
