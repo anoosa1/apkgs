@@ -5,12 +5,23 @@
 {
   config = {
     vim = {
-      #extraPlugins = {
-      #  vimwiki = {
-      #    package = pkgs.vimPlugins.vimwiki;
-      #    setup = "vim.g.vimwiki_list = {{path = '~/docs/notes', syntax = 'markdown', ext = 'md'}}";
-      #  };
-      #};
+      binds = {
+        whichKey = {
+          enable = true;
+        };
+      };
+
+      extraPlugins = {
+        vimwiki = {
+          package = pkgs.vimPlugins.vimwiki;
+          setup = "vim.g.vimwiki_list = {{path = '~/docs/notes', syntax = 'markdown', ext = 'md'}}";
+        };
+
+        goyo = {
+          package = pkgs.vimPlugins.goyo-vim;
+          setup = "vim.keymap.set('n', '<leader>fy', ':Goyo<CR>', { desc = 'Toggle Goyo' })";
+        };
+      };
 
       telescope = {
         enable = true;
