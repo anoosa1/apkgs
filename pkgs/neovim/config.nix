@@ -5,6 +5,15 @@
 {
   config = {
     vim = {
+      keymaps = [
+        {
+          key = "<leader>h";
+          mode = "n";
+          silent = true;
+          action = ":set number!<CR>:set relativenumber!<CR>";
+        }
+      ];
+
       binds = {
         whichKey = {
           enable = true;
