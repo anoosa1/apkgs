@@ -5,7 +5,7 @@
   ...
 }:
 {
-  bat = pkgs.callPackage ./bat {};
+  bat = pkgs.callPackage ./bat { bat = pkgs.bat; };
   comic-code = pkgs.callPackage ./comic-code {};
   font-awesome-pro = pkgs.callPackage ./font-awesome-pro {};
   neovim = pkgs.callPackage ./neovim { inherit nvf; };

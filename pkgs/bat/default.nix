@@ -2,12 +2,13 @@
 {
   lib,
   pkgs,
+  bat,
 }:
 
 pkgs.symlinkJoin {
-  name = "bat-anoosa";
+  name = "bat";
 
-  paths = [ pkgs.bat ];
+  paths = [ bat ];
   nativeBuildInputs = [ pkgs.makeWrapper ];
 
   dontConfigure = true;
