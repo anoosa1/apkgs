@@ -5,13 +5,14 @@
 }:
 
 pkgs.symlinkJoin {
-  name = "bat";
+  name = "bat-anoosa";
 
   paths = [ pkgs.bat ];
   nativeBuildInputs = [ pkgs.makeWrapper ];
 
   dontConfigure = true;
   dontBuild = true;
+  dontUnpack = true;
 
   postBuild = ''
     mkdir -p $out/bin
