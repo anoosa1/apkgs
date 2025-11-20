@@ -20,6 +20,11 @@
         };
       };
 
+      clipboard = {
+        enable = true;
+        registers = "unnamedplus";
+      };
+
       extraPlugins = {
         vimwiki = {
           package = pkgs.vimPlugins.vimwiki;
@@ -64,12 +69,6 @@
 
           format = {
             enable = true;
-          };
-
-          lsp = {
-            enable = true;
-            package = pkgs.nixd;
-            server = "nixd";
           };
 
           treesitter = {
