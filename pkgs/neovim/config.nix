@@ -20,6 +20,11 @@
         };
       };
 
+      clipboard = {
+        enable = true;
+        registers = "unnamedplus";
+      };
+
       extraPlugins = {
         vimwiki = {
           package = pkgs.vimPlugins.vimwiki;
