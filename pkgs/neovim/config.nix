@@ -66,12 +66,6 @@
             enable = true;
           };
 
-          lsp = {
-            enable = true;
-            package = pkgs.nixd;
-            server = "nixd";
-          };
-
           treesitter = {
             enable = true;
           };
