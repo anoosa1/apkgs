@@ -24,18 +24,12 @@ stdenvNoCC.mkDerivation {
     executable = true;
     text = ''
       #/bin/sh
-      lock(){
-          rmpc pause
-          wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-          waylock
-          wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
-      }
       
-      case "$(printf " lock\n exit river\n hibernate\n reboot\n shutdown\n sleep" | dmenu -i -p 'Action: ')" in
-      	" lock") lock ;;
-      	" exit river") riverctl exit ;;
-      	" hibernate") waylock; systemctl hibernate -i ;;
-      	" sleep") waylock; systemctl suspend -i ;;
+      case "$(printf " lock\n exit niri\n hibernate\n reboot\n shutdown\n sleep" | dmenu -i -p 'Action: ')" in
+      	" lock") rmpc pause; swaylock ;;
+      	" exit niri") niri msg action quit ;;
+      	" hibernate") swaylock; systemctl hibernate -i ;;
+      	" sleep") swaylock; systemctl suspend -i ;;
       	" reboot") systemctl reboot -i ;;
       	" shutdown") systemctl poweroff -i ;;
       	*) exit 1 ;;
@@ -52,7 +46,7 @@ stdenvNoCC.mkDerivation {
       --replace-warn "/bin/sh" "${pkgs.dash}/bin/dash"
 
     wrapProgram $out/bin/$name \
-      --prefix PATH : "${lib.makeBinPath [ pkgs.rmpc pkgs.wireplumber pkgs.waylock pkgs.river ]}"
+      --prefix PATH : "${lib.makeBinPath [ pkgs.rmpc pkgs.wireplumber pkgs.waylock ]}"
   '';
 
   meta = with lib; {

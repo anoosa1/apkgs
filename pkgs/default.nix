@@ -15,13 +15,5 @@
   dmenupower = pkgs.callPackage ./dmenupower.nix {};
   dmenuunicode = pkgs.callPackage ./dmenuunicode.nix {};
   dmenuscreenshot = pkgs.callPackage ./dmenuscreenshot.nix {};
-  qndl = pkgs.callPackage ./qndl.nix {};
-  linkhandler = pkgs.callPackage ./linkhandler.nix {
-    inherit pkgs;
-    qndl = pkgs.qndl;
-  };
-  dmenuhandler = pkgs.callPackage ./dmenuhandler.nix {
-    inherit pkgs;
-    qndl = pkgs.qndl;
-  };
+  handler = pkgs.callPackage ./handler.nix {};
 }
