@@ -5,6 +5,7 @@
   ...
 }:
 {
+  "4get" = pkgs.callPackage ./4get {};
   bat = pkgs.callPackage ./bat { bat = pkgs.bat; };
   comic-code = pkgs.callPackage ./comic-code {};
   font-awesome-pro = pkgs.callPackage ./font-awesome-pro {};
