@@ -1,7 +1,4 @@
-{
-  pkgs,
-  ...
-}:
+{ pkgs, ... }:
 {
   config = {
     vim = {
@@ -48,6 +45,10 @@
           extensions = {
             render-markdown-nvim = {
               enable = true;
+
+              setupOpts = {
+                preset = "obsidian";
+              };
             };
           };
 
@@ -63,15 +64,7 @@
         nix = {
           enable = true;
 
-          extraDiagnostics = {
-            enable = true;
-          };
-
           format = {
-            enable = true;
-          };
-
-          treesitter = {
             enable = true;
           };
         };
@@ -79,8 +72,8 @@
 
       theme = {
         enable = true;
-        name = "nord";
-        style = "dark";
+        name = "catppuccin";
+        style = "mocha";
         transparent = true;
       };
 
@@ -89,22 +82,8 @@
       };
 
       utility = {
-        images = {
-          image-nvim = {
-            enable = true;
-
-            setupOpts = {
-              backend = "kitty";
-
-              integrations = {
-                markdown = {
-                  enable = true;
-                  downloadRemoteImages = true;
-                  onlyRenderAtCursor = true;
-                };
-              };
-            };
-          };
+        snacks-nvim = {
+          enable = true;
         };
       };
     };

@@ -1,31 +1,28 @@
-# ./pkgs/font-awesome-pro/default.nix
 {
-  lib,
-  stdenvNoCC,
-}:
+  perSystem = { pkgs, lib, ... }: {
+    packages.font-awesome-pro = pkgs.stdenvNoCC.mkDerivation {
+      pname = "font-awesome-pro";
+      version = "6.0";
 
-stdenvNoCC.mkDerivation {
-  pname = "font-awesome-pro";
-  version = "6.0";
+      src = ./.;
 
-  src = ./.;
+      dontUnpack = true;
+      dontConfigure = true;
+      dontBuild = true;
 
-  dontUnpack = true;
-  dontConfigure = true;
-  dontBuild = true;
+      installPhase = ''
+        runHook preInstall
+        install -Dm444 --target $out/share/fonts/opentype $src/*.otf
+        install -Dm444 --target $out/share/fonts/truetype $src/*.ttf
+        runHook postInstall
+      '';
 
-  installPhase = ''
-    runHook preInstall
-    install -Dm444 --target $out/share/fonts/opentype $src/*.otf
-    install -Dm444 --target $out/share/fonts/truetype $src/*.ttf
-    runHook postInstall
-  '';
-
-  meta = with lib; {
-    description = "Font Awesome Pro 5 font (paid)";
-    homepage = "http://fontawesome.com";
-    license = lib.licenses.unfree;
-    platforms = lib.platforms.all;
-    maintainers = with maintainers; [ anoosa ];
+      meta = with lib; {
+        description = "Font Awesome Pro 5 and 6 fonts";
+        homepage = "http://fontawesome.com";
+        license = licenses.unfree;
+        platforms = platforms.all;
+      };
+    };
   };
 }

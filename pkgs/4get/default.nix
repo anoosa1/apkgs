@@ -1,36 +1,26 @@
-# ./pkgs/4get/default.nix
-{
-  lib,
-  stdenvNoCC,
-  fetchFromGitea,
-}:
+{ inputs, ... }: {
+  perSystem = { pkgs, lib, ... }: {
+    packages."4get" = pkgs.stdenvNoCC.mkDerivation {
+      pname = "4get";
+      version = "10-unstable-2026-12-15";
 
-stdenvNoCC.mkDerivation {
-  pname = "4get";
-  version = "1.0";
+      src = inputs.fourget;
 
-  src = fetchFromGitea {
-    domain = "git.lolcat.ca";
-    owner = "lolcat";
-    repo = "4get";
-    rev = "master"; 
-    sha256 = "sha256-qisPC2J3a26r4Dg3Gp783B2FxzougezB7Xg2E2iuDtw=";
-  };
+      dontUnpack = true;
+      dontConfigure = true;
+      dontBuild = true;
 
-  dontUnpack = true;
-  dontConfigure = true;
-  dontBuild = true;
+      installPhase = ''
+        mkdir -p $out/share/4get
+        cp -r "$src"/. "$out/share/4get/"
+      '';
 
-  installPhase = ''
-    mkdir -p $out/share/4get
-    cp -r $src $out/share/4get
-  '';
-
-  meta = with lib; {
-    description = "4get is a proxy search engine that doesn't suck";
-    homepage = "https://4get.ca/";
-    license = lib.licenses.agpl3Plus;
-    platforms = lib.platforms.all;
-    maintainers = with maintainers; [ anoosa ];
+      meta = with lib; {
+        description = "4get is a proxy search engine that doesn't suck";
+        homepage = "https://4get.ca/";
+        license = licenses.agpl3Plus;
+        platforms = platforms.all;
+      };
+    };
   };
 }

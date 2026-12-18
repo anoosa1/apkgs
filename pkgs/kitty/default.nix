@@ -1,75 +1,71 @@
-# ./pkgs/kitty/default.nix
-{
-  lib,
-  pkgs,
-  kitty,
-}:
+{ inputs, theme, ... }: {
+  flake.wrappers.kitty = { config, pkgs, lib, ... }: {
+    imports = [ inputs.wrappers.lib.modules.default ];
 
-pkgs.symlinkJoin {
-  name = "kitty";
+    options = {
+      settings = lib.mkOption {
+        default = {
+          font_size = 16;
+          font_family = "Comic Code";
+          italic_font = "Comic Code Italic";
+          bold_font = "Comic Code Bold";
+          bold_italic_font = "Comic Code Bold Italic";
 
-  paths = [ kitty ];
-  nativeBuildInputs = [ pkgs.makeWrapper ];
+          background = theme.base00;
+          foreground = theme.base07;
+          background_opacity = "0.9";
+          color0 = theme.base00;
+          color1 = theme.base08;
+          color2 = theme.base0B;
+          color3 = theme.base0A;
+          color4 = theme.base0D;
+          color5 = theme.base0E;
+          color6 = theme.base0C;
+          color7 = theme.base03;
+          color8 = theme.base02;
+          color9 = theme.base08;
+          color10 = theme.base0B;
+          color11 = theme.base0A;
+          color12 = theme.base0D;
+          color13 = theme.base0E;
+          color14 = theme.base0C;
+          color15 = theme.base03;
 
-  dontConfigure = true;
-  dontBuild = true;
-  dontUnpack = true;
+          selection_foreground = theme.base02;
+          selection_background = theme.base01;
 
-  postBuild =
-    let
-      configFile = pkgs.writeText "kitty.conf" ''
-        font_family Comic Code
-        font_size 16
-        theme gruvbox-dark-hard
-        background_opacity 0.8
-        scrollback_lines 5000
-        window_padding_width 10
+          active_tab_foreground = theme.base0B;
+          active_tab_background = theme.base03;
+          inactive_tab_background = theme.base01;
 
-        selection_foreground #ebdbb2
-        selection_background #d65d0e
-        
-        background #1d2021
-        foreground #ebdbb2
-        
-        color0 #3c3836
-        color1 #cc241d
-        color2 #98971a
-        color3 #d79921
-        color4 #458588
-        color5 #b16286
-        color6 #689d6a
-        color7 #a89984
-        color8 #928374
-        color9 #fb4934
-        color10 #b8bb26
-        color11 #fabd2f
-        color12 #83a598
-        color13 #d3869b
-        color14 #8ec07c
-        color15 #fbf1c7
-        
-        cursor #bdae93
-        cursor_text_color #665c54
-        
-        url_color #458588
-        
-        active_tab_foreground #eeeeee
-        active_tab_background #d65d0e
-        inactive_tab_foreground #ebdbb2
-        inactive_tab_background #171a1a
-      '';
-    in ''
-    mkdir -p $out/bin
+          cursor = theme.base07;
+          cursor_text_color = theme.base00;
+          shell = "${pkgs.lib.getExe pkgs.zsh} -l";
+          shell_integration = "enabled";
+          window_padding_width = 10;
+          enable_audio_bell = "no";
+        };
 
-    wrapProgram $out/bin/kitty \
-      --append-flags "--config ${configFile}"
-  '';
+        type = with lib.types; attrsOf (oneOf [
+          str
+          bool
+          int
+          float
+        ]);
 
-  meta = with lib; {
-    description = "Kitty terminal with custom config.";
-    homepage = "https://github.com/kovidgoyal/kitty";
-    license = lib.licenses.gpl3;
-    platforms = lib.platforms.all;
-    maintainers = with maintainers; [ anoosa ];
+        description = ''
+          Configuration of kitty.
+          See {manpage}`kitty(1)` or <https://sw.kovidgoyal.net/kitty>
+        '';
+      };
+    };
+
+    config = {
+      package = pkgs.lib.mkDefault pkgs.kitty;
+
+      flags = {
+        "--config" = pkgs.writeText "kitty.conf" (lib.generators.toKeyValue { mkKeyValue = lib.generators.mkKeyValueDefault { } " "; } config.settings);
+      };
+    };
   };
 }

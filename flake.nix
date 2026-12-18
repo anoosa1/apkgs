@@ -1,40 +1,85 @@
 {
-  description = "My private collection of packages and modules";
+  description = "Anas' packages and modules";
 
   inputs = {
-    nixpkgs = {
-      url = "github:nixos/nixpkgs?ref=nixos-unstable";
-    };
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable";
+    flake-parts.url = "github:hercules-ci/flake-parts";
+    import-tree.url = "github:vic/import-tree";
 
     nvf = {
       url = "github:notashelf/nvf";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    wrappers = {
+      url = "github:BirdeeHub/nix-wrapper-modules";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    # Project sources. Their own flakes and lock files are not evaluated.
+    awm = {
+      url = "git+file:///home/anas/.t3/projects/awm";
+      flake = false;
+    };
+
+    atk = {
+      url = "git+file:///home/anas/.t3/projects/atk";
+      flake = false;
+    };
+
+    ashell = {
+      url = "git+file:///home/anas/.t3/projects/ashell";
+      flake = false;
+    };
+
+    scripts = {
+      url = "github:anoosa1/scripts";
+      flake = false;
+    };
+
+    discordo = {
+      url = "github:ayn2op/discordo";
+      flake = false;
+    };
+
+    fourget = {
+      url = "https://git.4rpa.net/lolcat/4get/archive/master.tar.gz";
+      flake = false;
+    };
+
+    t3code = {
+      url = "github:pingdotgg/t3code/v0.1.16";
+      flake = false;
+    };
+
+    wptui = {
+      url = "github:Andiveli/wptui/v0.4.0";
+      flake = false;
+    };
+
+    zigpeek = {
+      url = "github:TanGentleman/zigpeek";
+      flake = false;
     };
   };
 
-  outputs = {
-    nixpkgs,
-    nvf,
-    ...
-  }:
+  outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } {
+    imports = [
+      inputs.wrappers.flakeModules.wrappers
+      (inputs.import-tree ./pkgs)
+    ];
 
-  let
-    forAllSystems = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed;
+    systems = [ "x86_64-linux" "aarch64-linux" ];
 
-    pkgsFor = system:
-      let pkgs = nixpkgs.legacyPackages.${system};
-        in (import ./pkgs) { inherit pkgs nvf; };
+    perSystem = { system, ... }: {
+      _module.args.pkgs = import inputs.nixpkgs {
+        inherit system;
+        config.allowUnfree = true;
+      };
+    };
 
-  in
-
-  {
-    packages = forAllSystems pkgsFor;
-
-    overlays.default = (final: prev:
-      (import ./pkgs) { pkgs = prev; inherit nvf; }
-    );
-
-    # nixosModules = { ... };
-
-    # homeManagerModules = { ... };
+    flake.overlays.default = _final: prev: {
+      apkgs = inputs.self.packages.${prev.stdenv.hostPlatform.system};
+    };
   };
 }
