@@ -1,6 +1,7 @@
-# Licensed font binaries live outside this checkout.
+# Licensed assets live outside this checkout.
 *.[oO][tT][fF]
 *.[tT][tT][fF]
 *.[tT][tT][cC]
 *.[wW][oO][fF][fF]
 *.[wW][oO][fF][fF]2
+stardew_valley_*.sh

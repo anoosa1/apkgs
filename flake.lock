@@ -51,14 +51,17 @@
     "comic-code": {
       "flake": false,
       "locked": {
-        "lastModified": 1797661092,
-        "narHash": "sha256-h9aOHl5zDEL5xkVp14OJzIdiJD1VKp2wub1aswAWqFs=",
-        "path": "/home/anas/.local/share/apkgs/fonts/comic-code",
-        "type": "path"
+        "lastModified": 1797433917,
+        "narHash": "sha256-rTbVTvKr1xpyXdrpZw/9bCu8L1VX6NIlQC/XGepyZiw=",
+        "ref": "refs/heads/master",
+        "rev": "f7f01b70625a09fd1b8affc5bde9c5cc42bda9eb",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/comic-code.git"
       },
       "original": {
-        "path": "/home/anas/.local/share/apkgs/fonts/comic-code",
-        "type": "path"
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/comic-code.git"
       }
     },
     "discordo": {
@@ -114,14 +117,17 @@
     "font-awesome-pro": {
       "flake": false,
       "locked": {
-        "lastModified": 1797660984,
+        "lastModified": 1797661742,
         "narHash": "sha256-oREH06sDkVJMjoemkSi/0+L99nGSIt8HmYzWtaQFHZY=",
-        "path": "/home/anas/.local/share/apkgs/fonts/font-awesome-pro",
-        "type": "path"
+        "ref": "refs/heads/main",
+        "rev": "e2d474fbff291874b3c907930942a9fcea72e68e",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/font-awesome-pro.git"
       },
       "original": {
-        "path": "/home/anas/.local/share/apkgs/fonts/font-awesome-pro",
-        "type": "path"
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/font-awesome-pro.git"
       }
     },
     "fourget": {
@@ -235,6 +241,7 @@
         "nixpkgs": "nixpkgs",
         "nvf": "nvf",
         "scripts": "scripts",
+        "stardew-valley": "stardew-valley",
         "t3code": "t3code",
         "wptui": "wptui",
         "wrappers": "wrappers",
@@ -255,6 +262,24 @@
         "owner": "anoosa1",
         "repo": "scripts",
         "type": "github"
+      }
+    },
+    "stardew-valley": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797661744,
+        "lfs": true,
+        "narHash": "sha256-3OHqePvxWzWjReL7vQCVEG/eXDoott9CotJjjv9y8BI=",
+        "ref": "refs/heads/main",
+        "rev": "d89256f5149ea935427b73f5f971d4661f17456a",
+        "revCount": 1,
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/stardew-valley.git"
+      },
+      "original": {
+        "lfs": true,
+        "type": "git",
+        "url": "ssh://git@github.com/anoosa1/stardew-valley.git"
       }
     },
     "t3code": {

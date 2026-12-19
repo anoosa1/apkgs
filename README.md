@@ -36,13 +36,17 @@ The flake also exports `nixosModules.awm`, `nixosModules.atk-greeter`,
 `homeModules.awm` and `homeModules.ashell`. These modules use the flake's
 packages directly, so the overlay is optional.
 
-## Licensed fonts
+## Licensed sources
 
-Comic Code and Font Awesome Pro use separate, non-flake inputs. Their default
-directories are `~/.local/share/apkgs/fonts/comic-code` and
-`~/.local/share/apkgs/fonts/font-awesome-pro` on this machine. Keep the font
-files outside this repository. A consuming flake can point either input at a
-private source, for example with `inputs.apkgs.inputs.comic-code.url`.
+Comic Code, Font Awesome Pro and Stardew Valley each use a private GitHub
+repository over SSH. These are source inputs with `flake = false`. Keep the
+licensed files out of this checkout. The Stardew Valley input uses Git LFS
+for the GOG Linux installer.
+
+Run `nix flake update comic-code`, `nix flake update font-awesome-pro` or
+`nix flake update stardew-valley` to refresh a pin. For a new GOG release,
+also update the version and installer filename in
+[the recipe](pkgs/stardew-valley.nix).
 
 ## Maintain packages
 
@@ -63,9 +67,7 @@ layout at build time. For a one-off build from a working tree, use
 
 T3 Code and wptui use release tags. When bumping a tag, update the package
 version and dependency hashes alongside the lockfile. Prayer Times uses a
-hash-pinned download. Stardew Valley requires the GOG Linux offline installer.
-Add the file named in [the recipe](pkgs/stardew-valley.nix) to the store with
-`nix-store --add-fixed sha256 <filename>` or override the package's `src` privately.
+hash-pinned download.
 
 The three AI CLIs pin official Linux binaries for both architectures.
 Update the version and hashes in each recipe using the upstream release data.

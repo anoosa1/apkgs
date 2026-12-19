@@ -17,14 +17,19 @@
     };
 
     # Project sources. Their own flakes and lock files are not evaluated.
-    # Licensed fonts are supplied separately. Consumers can override these inputs.
+    # Licensed sources stay in separate private repositories.
     comic-code = {
-      url = "path:/home/anas/.local/share/apkgs/fonts/comic-code";
+      url = "git+ssh://git@github.com/anoosa1/comic-code.git";
       flake = false;
     };
 
     font-awesome-pro = {
-      url = "path:/home/anas/.local/share/apkgs/fonts/font-awesome-pro";
+      url = "git+ssh://git@github.com/anoosa1/font-awesome-pro.git";
+      flake = false;
+    };
+
+    stardew-valley = {
+      url = "git+ssh://git@github.com/anoosa1/stardew-valley.git?lfs=1";
       flake = false;
     };
 
