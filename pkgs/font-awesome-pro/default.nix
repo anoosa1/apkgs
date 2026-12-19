@@ -1,10 +1,10 @@
-{
+{ inputs, ... }: {
   perSystem = { pkgs, lib, ... }: {
     packages.font-awesome-pro = pkgs.stdenvNoCC.mkDerivation {
       pname = "font-awesome-pro";
       version = "6.0";
 
-      src = ./.;
+      src = inputs.font-awesome-pro;
 
       dontUnpack = true;
       dontConfigure = true;

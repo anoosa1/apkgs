@@ -17,6 +17,17 @@
     };
 
     # Project sources. Their own flakes and lock files are not evaluated.
+    # Licensed fonts are supplied separately. Consumers can override these inputs.
+    comic-code = {
+      url = "path:/home/anas/.local/share/apkgs/fonts/comic-code";
+      flake = false;
+    };
+
+    font-awesome-pro = {
+      url = "path:/home/anas/.local/share/apkgs/fonts/font-awesome-pro";
+      flake = false;
+    };
+
     awm = {
       url = "git+file:///home/anas/.t3/projects/awm";
       flake = false;

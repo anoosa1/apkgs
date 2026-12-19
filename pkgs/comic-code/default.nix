@@ -1,10 +1,10 @@
-{
+{ inputs, ... }: {
   perSystem = { pkgs, lib, ... }: {
     packages.comic-code = pkgs.stdenvNoCC.mkDerivation {
       pname = "comic-code";
       version = "1.0";
 
-      src = ./.;
+      src = inputs.comic-code;
 
       dontUnpack = true;
       dontConfigure = true;

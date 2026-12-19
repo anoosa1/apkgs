@@ -36,6 +36,14 @@ The flake also exports `nixosModules.awm`, `nixosModules.atk-greeter`,
 `homeModules.awm` and `homeModules.ashell`. These modules use the flake's
 packages directly, so the overlay is optional.
 
+## Licensed fonts
+
+Comic Code and Font Awesome Pro use separate, non-flake inputs. Their default
+directories are `~/.local/share/apkgs/fonts/comic-code` and
+`~/.local/share/apkgs/fonts/font-awesome-pro` on this machine. Keep the font
+files outside this repository. A consuming flake can point either input at a
+private source, for example with `inputs.apkgs.inputs.comic-code.url`.
+
 ## Maintain packages
 
 Declare a project's source in [flake.nix](flake.nix) with `flake = false`.

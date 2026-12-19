@@ -48,6 +48,19 @@
         "url": "file:///home/anas/.t3/projects/awm"
       }
     },
+    "comic-code": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797661092,
+        "narHash": "sha256-h9aOHl5zDEL5xkVp14OJzIdiJD1VKp2wub1aswAWqFs=",
+        "path": "/home/anas/.local/share/apkgs/fonts/comic-code",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/anas/.local/share/apkgs/fonts/comic-code",
+        "type": "path"
+      }
+    },
     "discordo": {
       "flake": false,
       "locked": {
@@ -96,6 +109,19 @@
         "owner": "hercules-ci",
         "repo": "flake-parts",
         "type": "github"
+      }
+    },
+    "font-awesome-pro": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797660984,
+        "narHash": "sha256-oREH06sDkVJMjoemkSi/0+L99nGSIt8HmYzWtaQFHZY=",
+        "path": "/home/anas/.local/share/apkgs/fonts/font-awesome-pro",
+        "type": "path"
+      },
+      "original": {
+        "path": "/home/anas/.local/share/apkgs/fonts/font-awesome-pro",
+        "type": "path"
       }
     },
     "fourget": {
@@ -200,8 +226,10 @@
         "ashell": "ashell",
         "atk": "atk",
         "awm": "awm",
+        "comic-code": "comic-code",
         "discordo": "discordo",
         "flake-parts": "flake-parts",
+        "font-awesome-pro": "font-awesome-pro",
         "fourget": "fourget",
         "import-tree": "import-tree",
         "nixpkgs": "nixpkgs",
